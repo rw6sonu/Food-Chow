@@ -1,0 +1,138 @@
+<%- include('header') %>
+
+    <section class="py-5" style="min-height:100vh; background:#f8f9fa;">
+        <div class="container">
+
+            <div class="text-center mb-5">
+                <h2 style="color:#0AA89E; font-weight:700;">
+                    Food List
+                </h2>
+                <p class="text-muted">
+                    View all available food items
+                </p>
+            </div>
+
+            <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+
+                <div class="card-header text-white py-3" style="background: linear-gradient(135deg,#0AA89E,#087f77);">
+
+                    <h4 class="mb-0">
+                        Food Management
+                    </h4>
+
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle mb-0">
+
+                        <thead style="background:#e8f8f7;">
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Restaurant</th>
+                                <th>Food Name</th>
+                                <th>Category</th>
+                                <th>Quantity</th>
+                                <th>Location</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <% let grandTotal=0; %>
+
+                                <% foods.forEach(food=> { %>
+
+                                    <% const total=(food.price || 0) * (food.quantity || 0); %>
+                                        <% grandTotal +=total; %>
+
+                                            <tr>
+
+                                                <td>
+                                                    <%= food._id.toString().slice(-5) %>
+                                                </td>
+
+                                                <td>
+                                                    <img src="/uploads/<%= food.image %>" width="70" height="70"
+                                                        style="object-fit:cover; border-radius:10px;">
+                                                </td>
+
+                                                <td>
+                                                    <%= food.resName %>
+                                                </td>
+
+                                                <td>
+                                                    <%= food.foodName %>
+                                                </td>
+
+                                                <td>
+                                                    <span class="badge" style="background:#0AA89E;">
+                                                        <%= food.category %>
+                                                    </span>
+                                                </td>
+
+                                                <td>
+                                                    <%= food.quantity %>
+                                                </td>
+
+                                                <td>
+                                                    <%= food.location %>
+                                                </td>
+
+                                                <td class="fw-bold text-warning">
+                                                    ₹<%= food.price || 0 %>
+                                                </td>
+
+                                                <td>
+                                                    <span class="fw-bold text-success">
+                                                        ₹<%= total %>
+                                                    </span>
+                                                </td>
+
+                                                <td>
+
+                                                    <a href="/edit-food/<%= food._id %>" class="btn btn-sm text-white"
+                                                        style="background:#0AA89E;">
+                                                        Edit
+                                                    </a>
+
+                                                    <a href="/delete-food/<%= food._id %>" class="btn btn-sm btn-danger"
+                                                        onclick="return confirm('Delete this food?')">
+                                                        Delete
+                                                    </a>
+
+                                                </td>
+
+                                            </tr>
+
+                                            <% }) %>
+
+                        </tbody>
+
+                        <tfoot>
+                            <tr style="background:#f1fdfc;">
+                                <td colspan="8" class="text-end fw-bold fs-5">
+                                    Grand Total :
+                                </td>
+
+                                <td class="fw-bold fs-4 text-success">
+                                    ₹<%= grandTotal %>
+                                </td>
+
+                                <td></td>
+                            </tr>
+                        </tfoot>
+
+                    </table>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <%- include('footer') %>

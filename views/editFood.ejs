@@ -1,0 +1,222 @@
+<%- include('header') %>
+
+<style>
+    .add-food-banner {
+        min-height: 100vh;
+        background: linear-gradient(rgba(0, 0, 0, 0.55),
+                rgba(0, 0, 0, 0.55)),
+            url("/images/bg-img-form.avif");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px;
+    }
+
+    .food-form {
+        width: 100%;
+        max-width: 550px;
+        padding: 35px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .food-form h2 {
+        color: #fff;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .food-form label {
+        color: #fff;
+        font-weight: 500;
+    }
+
+    .food-form .form-control,
+    .food-form .form-select {
+        height: 50px;
+        border-radius: 10px;
+        border: none;
+        background: rgba(255, 255, 255, 0.9);
+    }
+
+    .food-form .form-control:focus,
+    .food-form .form-select:focus {
+        box-shadow: 0 0 0 0.25rem rgba(10, 168, 158, 0.3);
+    }
+
+    .food-form .btn-success {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        height: 50px;
+        font-size: 18px;
+        font-weight: 600;
+        border-radius: 10px;
+    }
+
+    .food-form .btn-success:hover {
+        background: rgba(87, 103, 152, 0.2);
+    }
+
+    .current-image {
+        width: 120px;
+        border-radius: 10px;
+        border: 2px solid white;
+    }
+</style>
+
+<section class="add-food-banner">
+
+    <div class="food-form">
+
+        <h2 class="text-center">
+            Edit Food
+        </h2>
+
+        <form action="/update-food/<%= food._id %>" method="POST" enctype="multipart/form-data">
+
+            <!-- Your Existing Fields -->
+
+            <div class="mb-3">
+                <label class="form-label">Current Image</label>
+                <br>
+
+                <img
+                    src="/uploads/<%= food.image %>"
+                    class="current-image">
+            </div>
+
+            <div class="mb-3">
+        <label class="form-label">Restaurant Name</label>
+        <input
+            type="text"
+            name="resName"
+            class="form-control"
+            value="<%= food.resName %>"
+            required>
+    </div>
+
+       <div class="mb-3">
+        <label class="form-label">Category</label>
+
+        <select name="category" class="form-select" required>
+
+            <option value="Cakes N Pastries" <%= food.category==="Cakes N Pastries" ? "selected" : "" %>>
+                Cakes N Pastries
+            </option>
+
+            <option value="Fast Food" <%= food.category==="Fast Food" ? "selected" : "" %>>
+                Fast Food
+            </option>
+
+            <option value="Beverages" <%= food.category==="Beverages" ? "selected" : "" %>>
+                Beverages
+            </option>
+
+            <option value="Chinese" <%= food.category==="Chinese" ? "selected" : "" %>>
+                Chinese
+            </option>
+
+            <option value="Coffee" <%= food.category==="Coffee" ? "selected" : "" %>>
+                Coffee
+            </option>
+
+            <option value="Punjabi" <%= food.category==="Punjabi" ? "selected" : "" %>>
+                Punjabi
+            </option>
+
+            <option value="Italian" <%= food.category==="Italian" ? "selected" : "" %>>
+                Italian
+            </option>
+
+            <option value="South-Indian" <%= food.category==="South-Indian" ? "selected" : "" %>>
+                South-Indian
+            </option>
+
+            <option value="Desserts" <%= food.category==="Desserts" ? "selected" : "" %>>
+                Desserts
+            </option>
+
+            <option value="Gujarati-Thali" <%= food.category==="Gujarati-Thali" ? "selected" : "" %>>
+                Gujarati-Thali
+            </option>
+
+            <option value="Mexican" <%= food.category==="Mexican" ? "selected" : "" %>>
+                Mexican
+            </option>
+
+            <option value="North-Indian" <%= food.category==="North-Indian" ? "selected" : "" %>>
+                North-Indian
+            </option>
+
+        </select>
+    </div>
+
+     <div class="mb-3">
+        <label class="form-label">Food Name</label>
+        <input
+            type="text"
+            name="foodName"
+            class="form-control"
+            value="<%= food.foodName %>"
+            required>
+    </div>
+
+
+    <div class="mb-3">
+        <label class="form-label">Food Quantity</label>
+        <input
+            type="number"
+            name="quantity"
+            class="form-control"
+            value="<%= food.quantity %>"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Food Price</label>
+        <input
+            type="number"
+            name="price"
+            class="form-control"
+            value="<%= food.price %>"
+            required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Delivery Location</label>
+        <input
+            type="text"
+            name="location"
+            class="form-control"
+            value="<%= food.location %>"
+            required>
+    </div>
+
+
+            <div class="mb-3">
+                <label class="form-label">Change Image (Optional)</label>
+                <input
+                    type="file"
+                    name="image"
+                    class="form-control">
+            </div>
+
+            <button
+                type="submit"
+                class="btn btn-success w-100">
+                Update Food
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<%- include('footer') %>

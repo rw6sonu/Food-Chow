@@ -1,0 +1,523 @@
+.py-100{
+    padding-bottom: 100px;
+}
+.pt-100{
+    padding-top: 100px;
+}
+.px-100{
+    padding-bottom: 100px;
+    padding-top: 100px;
+}
+/* loader */
+ #loader{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #fff8f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+}
+
+.burger-loader span{
+    display:block;
+    margin:5px auto;
+    opacity:0;
+    animation:show 1s infinite alternate;
+}
+
+.bun-top{
+    width:90px;
+    height:25px;
+    background:#dba15d;
+    border-radius:50px 50px 15px 15px;
+    animation-delay:.1s;
+}
+
+.lettuce{
+    width:80px;
+    height:8px;
+    background:#4caf50;
+    animation-delay:.2s;
+}
+
+.patty{
+    width:75px;
+    height:15px;
+    background:#5d4037;
+    animation-delay:.3s;
+}
+
+.cheese{
+    width:70px;
+    height:10px;
+    background:#ffc107;
+    animation-delay:.4s;
+}
+
+.bun-bottom{
+    width:90px;
+    height:18px;
+    background:#dba15d;
+    border-radius:0 0 15px 15px;
+    animation-delay:.5s;
+}
+
+@keyframes show{
+    from{
+        opacity:.2;
+        transform:translateY(10px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+} 
+/* rating */
+.restaurant-rating{
+    margin-top: 15px;
+}
+.rating-badge{
+    background: linear-gradient(135deg,#28a745,#20c997);
+    color:#fff;
+    padding:8px 14px;
+    border-radius:10px;
+    font-weight:700;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+}
+
+/* rating website */
+#ratingBox {
+    width: 320px;
+    margin: 50px auto;
+    text-align: center;
+    padding: 25px;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.stars i {
+    font-size: 28px;
+    color: #ccc;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.stars i.active {
+    color: gold;
+    transform: scale(1.2);
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    border: none;
+    background: #0aa89e;
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#thankYouBox {
+    padding: 20px;
+    background: #eafff5;
+    border: 2px solid #0aa89e;
+    border-radius: 12px;
+}
+
+#thankYouBox {
+    text-align: center;
+    padding: 20px;
+    background: #eafff5;
+    border: 2px solid #0aa89e;
+    border-radius: 12px;
+    margin-top: 20px;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* footer */
+.download-app-section {
+  padding: 80px 0;
+}
+
+.download-box {
+  background: linear-gradient(90deg, #9bdad6 0%, #e5e9e5 50%, #f0c88e 100%);
+
+  border: 2px solid #18b2a5;
+  border-radius: 20px;
+  padding: 70px;
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+.download-content h2 {
+  font-size: 52px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.download-content p {
+  font-size: 22px;
+  color: #444;
+  line-height: 1.6;
+}
+
+.store-btns {
+  margin-top: 50px;
+}
+
+.store-btns img {
+  height: 55px;
+  margin-right: 15px;
+}
+
+.qr-text {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.qr-wrapper {
+  position: relative;
+  height: 450px;
+}
+
+.qr-img {
+  width: 220px;
+  background: white;
+  padding: 12px;
+  border: 12px solid #16b0a5;
+  border-radius: 15px;
+  position: relative;
+  z-index: 2;
+}
+.podium {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 480px;
+}
+.footer-section {
+  padding: 70px 0;
+  background: #fff;
+}
+
+.footer-logo {
+  width: 180px;
+}
+
+.footer-section h5 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 12px;
+  color: #222;
+  cursor: pointer;
+}
+
+.footer-section ul li:hover {
+  color: #16b0a5;
+}
+.qr-wrapper{
+    position: relative;
+    width: 500px;
+    height: 420px;
+    margin: auto;
+}
+
+/* SVG bottom me */
+.podium{
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 480px;
+}
+
+/* QR Image podium ke upar */
+.qr-img{
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom:120px;
+    width: 220px;
+    z-index: 2;
+    background: #fff;
+    padding: 10px;
+    border: 10px solid #16b0a5;
+    border-radius: 15px;
+}
+
+/* Text sabse upar */
+.qr-text{
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    z-index: 3;
+}
+
+/* footer */
+.custom-footer{
+    padding:40px 60px 20px;
+    background:#fff;
+}
+
+.login-btn-wrap{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.restaurant-login-btn{
+    background:#14b3ad;
+    color:#fff;
+    text-decoration:none;
+    padding:12px 28px;
+    border-radius:5px;
+    font-weight:600;
+}
+
+.footer-main{
+    background:#15aba5;
+    border-radius:18px;
+    padding:40px 35px;
+    display:flex;
+    justify-content:space-between;
+    gap:40px;
+    flex-wrap:wrap;
+}
+
+.footer-column{
+    flex:1;
+    min-width:280px;
+}
+
+.footer-column h4{
+    color:#fff;
+    font-size:24px;
+    font-weight:700;
+    margin-bottom:30px;
+
+}
+
+.footer-list-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.footer-column ul{
+    margin:0;
+    padding-left:18px;
+}
+
+.footer-column li{
+    color:white !important;
+    margin-bottom:8px;
+    font-size:18px;
+}
+
+.partner-btn{
+    display:inline-block;
+    margin-top:25px;
+    background:#fff;
+    color:#14a6a0;
+    text-decoration:none;
+    padding:14px 25px;
+    border-radius:10px;
+    font-weight:700;
+}
+
+.footer-bottom{
+    margin-top:18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.copyright{
+    color:#444;
+    font-size:15px;
+}
+
+.footer-links{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+}
+
+.footer-links a{
+    color:#222;
+    text-decoration:none;
+    font-weight:600;
+}
+
+.footer-links a:hover{
+    color:#14b3ad;
+}
+
+/* hero section */
+.restaurant-banner{
+    position: relative;
+    min-height: 450px;
+    padding: 80px 20px;
+    overflow: hidden;
+    background:
+        url("/images/background.svg") no-repeat right 0px bottom,
+        linear-gradient(to bottom,#f7f7f7,#dfeaea);
+    background-size: cover;
+}
+
+.banner-content{
+    max-width: 1200px;
+    margin: auto;
+}
+
+.banner-text{
+    max-width: 700px;
+}
+
+.banner-text p{
+    font-size: clamp(18px,2vw,30px);
+    color: #1f2f4d;
+    margin-bottom: 15px;
+}
+
+.banner-text h1{
+    font-size: 56px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #081d3b;
+}
+@media (max-width: 1499px){
+
+    .banner-text h1{
+       font-size: 50px;
+    }
+}
+@media (max-width: 1399px){
+
+    .banner-text h1{
+       font-size: 40px;
+    }
+     .banner-text{
+        max-width: 50%;
+    }
+}
+@media (max-width: 1299px){
+
+    .banner-text h1{
+       font-size: 30px;
+    }
+    .banner-text{
+        max-width: 45%;
+    }
+}
+@media (max-width: 1199px){
+
+    .banner-text h1{
+       font-size: 30px;
+    }
+    .banner-text{
+        max-width: 30%;
+    }
+}
+
+@media (max-width: 992px){
+
+    .banner-text{
+        text-align: center;
+        max-width: 100%;
+    }
+    .banner-text h1{
+      font-size: 56px;
+    }
+       .restaurant-banner{
+        background: linear-gradient(to bottom,#f7f7f7,#dfeaea);
+    }
+  
+}
+
+@media (max-width: 768px){
+
+
+
+    .banner-text{
+        max-width: 100%;
+        text-align: center;
+    }
+}
+
+/*  */
+.cuisine-img{
+    width: 100%;
+    border-radius: 15px;
+    transition: .3s;
+}
+
+.cuisine-img:hover{
+    transform: translateY(-5px);
+}
+
+.carousel-control-prev,
+.carousel-control-next{
+    width: 50px;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon{
+    background-color: #14b3ad;
+    border-radius: 50%;
+    padding: 20px;
+}
+
+/* card */
+.restaurant-card{
+    background:#fff;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 2px 10px rgba(0,0,0,.1);
+    transition:.3s;
+    height:100%;
+}
+
+.restaurant-card:hover{
+    transform:translateY(-5px);
+}
+
+.restaurant-img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+}
+
+.restaurant-card h5{
+    font-weight:600;
+}
+
+.restaurant-card p{
+    color:#555;
+}

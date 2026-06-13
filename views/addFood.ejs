@@ -1,0 +1,182 @@
+<%-include('header')%>
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Add Food</title>
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+        <style>
+            .add-food-banner {
+                min-height: 100vh;
+                background: linear-gradient(rgba(0, 0, 0, .5),
+                        rgba(0, 0, 0, .5)),
+                    url("/images/bg-img-form.avif");
+                background-size: cover;
+                background-position: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .add-food-banner {
+                min-height: 100vh;
+                background: linear-gradient(rgba(0, 0, 0, 0.55),
+                        rgba(0, 0, 0, 0.55)),
+                    url("/images/bg-img-form.avif");
+                background-size: cover;
+                background-position: center;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 30px;
+            }
+
+            .food-form {
+                width: 100%;
+                max-width: 550px;
+                padding: 35px;
+                border-radius: 20px;
+                background: rgba(255, 255, 255, 0.12);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            }
+
+            .food-form h2 {
+                color: #fff;
+                font-weight: 700;
+                margin-bottom: 25px;
+            }
+
+            .food-form label {
+                color: #fff;
+                font-weight: 500;
+            }
+
+            .food-form .form-control {
+                height: 50px;
+                border-radius: 10px;
+                border: none;
+                background: rgba(255, 255, 255, 0.9);
+            }
+
+            .food-form .form-control:focus {
+                box-shadow: 0 0 0 0.25rem rgba(10, 168, 158, 0.3);
+            }
+
+            .food-form .btn-success {
+                background: transparent;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                height: 50px;
+                font-size: 18px;
+                font-weight: 600;
+                border-radius: 10px;
+            }
+
+            .food-form .btn-success:hover {
+                background: rgba(87, 103, 152, 0.2);
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <main>
+            <% if(typeof success !=='undefined' ){ %>
+                <div id="successAlert" class="alert alert-success text-center mb-3">
+                    <%= success %>
+                </div>
+
+                <script>
+                    setTimeout(() => {
+                        document.getElementById("successAlert")?.remove();
+                    }, 3000);
+                </script>
+                <% } %>
+
+                    <section class="add-food-banner">
+
+                        <div class="food-form">
+
+                            <h2 class="text-center mb-4">
+                                Add Food
+                            </h2>
+
+                            <form action="/add-food" method="POST" enctype="multipart/form-data">
+
+                                <div class="mb-3">
+                                    <label class="form-label">Restaurant Name</label>
+                                    <input type="text" name="resName" class="form-control" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Category</label>
+                                    <select name="category" class="form-select" required>
+                                        <option value="">Select Category</option>
+                                        <option value="Cakes N Pastries">Cakes N Pastries</option>
+                                        <option value="Fast Food">Fast Food</option>
+                                        <option value="Beverages">Beverages</option>
+                                        <option value="Chinese">Chinese</option>
+                                        <option value="Coffee">Coffee</option>
+                                        <option value="Punjabi">Punjabi</option>
+                                        <option value="Italian">Italian</option>
+                                        <option value="South-Indian">South-Indian</option>
+                                        <option value="Desserts">Desserts</option>
+                                        <option value="Gujarati-Thali">Gujarati-Thali</option>
+                                        <option value="Mexican">Mexican</option>
+                                        <option value="North-Indian">North-Indian</option>
+                                    </select>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Food Name</label>
+                                    <input type="text" name="foodName" class="form-control" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Food Quantity</label>
+                                    <input type="text" name="quantity" class="form-control" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Food Price</label>
+                                    <input type="number" name="price" class="form-control" required>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Delivery Location</label>
+                                    <input type="text" name="location" class="form-control" required>
+                                </div>
+
+                                 <div class="mb-3">
+                                    <label class="form-label">Rate The Food Dish</label>
+                                      <input type="number" name="rating" min="1" max="5" placeholder="Rating (1-5)">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Food Image</label>
+                                    <input type="file" name="image" class="form-control" required>
+                                </div>
+
+                               
+
+                                <button class="btn btn-success w-100">
+                                    Add Food
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </section>
+        </main>
+
+        <%- include('footer')%>
+    </body>
+
+    </html>

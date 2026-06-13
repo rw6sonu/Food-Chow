@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body>
+    <div id="loader">
+        <div class="burger-loader">
+            <span class="bun-top"></span>
+            <span class="lettuce"></span>
+            <span class="patty"></span>
+            <span class="cheese"></span>
+            <span class="bun-bottom"></span>
+        </div>
+    </div>
+ <div id="ratingBox" style="display:none;">
+  <form id="ratingForm">
+
+    <h3>Rate Our Website ⭐</h3>
+
+    <div class="stars">
+      <i class="fa fa-star"></i>
+      <i class="fa fa-star"></i>
+      <i class="fa fa-star"></i>
+      <i class="fa fa-star"></i>
+      <i class="fa fa-star"></i>
+    </div>
+
+    <input type="hidden" id="rating" name="rating">
+
+    <button type="submit">Submit</button>
+  </form>
+</div>
+
+<div id="thankYouBox" style="display:none;">
+  <h2>🎉 Thank You!</h2>
+  <p>Thank You For Rating Our Website</p>
+</div>
+            <div class="main-content">
+                <!-- Website Content -->
+            </div>
+            <%- include('header')%>
+
+
+                <main>
+                    <section class="restaurant-banner">
+
+                        <div class="container banner-content ">
+
+                            <div class="banner-text">
+                                <p>Order Food Online in Surat</p>
+
+                                <h1>
+                                    Order Online for delivery, pick up or catering
+                                    from 271 Restaurants In Surat restaurants.
+                                </h1>
+                            </div>
+                        </div>
+
+                    </section>
+
+                    <section class="cuisine-section px-100">
+
+                        <div class="container">
+
+                            <h2 class="text-center mb-5">Browse by cuisines</h2>
+
+                            <div id="cuisineSlider" class="carousel slide" data-bs-ride="carousel">
+
+                                <div class="carousel-inner">
+
+                                    <!-- Slide 1 -->
+                                    <div class="carousel-item active text-center fs-4">
+                                        <div class="row">
+                                            <div class="col-md-3 cuisine-item " onclick="showCategory('cakeNpastries')">
+                                                <img src="/images/Cakes N Pastries.webp" class="img-fluid cuisine-img">
+                                                <p>Cakes N Pastries</p>
+                                            </div>
+                                            <div class="col-md-3 cuisine-item " onclick="showCategory('fastfood')">
+                                                <img src="/images/Fast Food.webp" class="img-fluid cuisine-img">
+                                                <p>Fast Food</p>
+                                            </div>
+                                            <div class="col-md-3 cuisine-item " onclick="showCategory('beverages')">
+                                                <img src="/images/Beverages.webp" class="img-fluid cuisine-img">
+                                                <p>Beverages</p>
+                                            </div>
+                                            <div class="col-md-3 cuisine-item" onclick="showCategory('chinese')">
+                                                <img src="/images/Chinese.webp" class="img-fluid cuisine-img">
+                                                <p>Chinese</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Slide 2 -->
+                                    <div class="carousel-item text-center fs-4">
+                                        <div class="row">
+                                            <div class="col-md-3 cuisine-item" onclick="showCategory('coffee')">
+                                                <img src="/images/Coffee.webp" class="img-fluid cuisine-img ">
+                                                <p>Coffee</p>
+                                            </div>
+                                            <div class="col-md-3 cuisine-item" onclick="showCategory('punjabi')">
+                                                <img src="/images/Punjabi.webp" class="img-fluid cuisine-img">
+                                                <p>Punjabi</p>
+                                            </div>
+                                            <div class="col-md-3 cuisine-item" onclick="showCategory('italian')">
+                                                <img src="/images/Italian.webp" class="img-fluid cuisine-img">
+                                                <p>Italian</p>
+                                            </div>
+                                            <div class="col-md-3 cuisine-item" onclick="showCategory('south-indian')">
+                                                <img src="/images/South-Indian.webp" class="img-fluid cuisine-img">
+                                                <p>South-Indian</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Slide 3 -->
+                                    <div class="carousel-item text-center fs-4">
+                                        <div class="row">
+                                            <div class="col-md-3 cuisine-item" onclick="showCategory('desserts')">
+                                                <img src="/images/Desserts.webp" class="img-fluid cuisine-img">
+                                                <p>Desserts</p>
+                                            </div>
+                                            <div class="col-md-3 cuisine-item" onclick="showCategory('gujarati-thali')">
+                                                <img src="/images/Gujarati-Thali.webp" class="img-fluid cuisine-img">
+                                                <p>Gujarati-Thali</p>
+                                            </div>
+                                            <div class="col-md-3 cuisine-item" onclick="showCategory('maxican')">
+                                                <img src="/images/Maxican.webp" class="img-fluid cuisine-img">
+                                                <p>Maxican</p>
+                                            </div>
+                                            <div class="col-md-3 cuisine-item" onclick="showCategory('north-indian')">
+                                                <img src="/images/North-Indian.webp" class="img-fluid cuisine-img">
+                                                <p>North-Indian</p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <!-- Controls -->
+                                <button class="carousel-control-prev" type="button" data-bs-target="#cuisineSlider"
+                                    data-bs-slide="prev">
+                                    <span class="carousel-control-prev-icon me-5"></span>
+                                </button>
+
+                                <button class="carousel-control-next" type="button" data-bs-target="#cuisineSlider"
+                                    data-bs-slide="next">
+                                    <span class="carousel-control-next-icon ms-5"></span>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <section class="restaurant-section py-100">
+                        <div class="container">
+
+                            <h2 class="text-center mb-5">Order Online for delivery, pick up or catering from 269
+                                Restaurants In Surat, Surat restaurants</h2>
+
+                            <div class="row g-4">
+
+                                <!-- Card 1 -->
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="restaurant-card">
+                                        <img src="/images/default1.webp" class="img-fluid restaurant-img">
+                                        <div class="p-3">
+                                            <h4 class="restaurant-name">Taste Hub Restaurant</h4>
+                                            <div class="d-flex align-items-center mt-3">
+                                                <i class="fa-solid fa-champagne-glasses fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-category fs-5 ms-2">
+                                                    Pizza, Fast Food
+                                                </p>
+                                            </div>
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-location-dot fs-5" style="color: #0AA89E;"></i>
+                                                <p class="mb-2 restaurant-location  fs-5 ms-2">
+                                                    Mota Varachha</p>
+                                            </div>
+                                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                                <span class="restaurant-price fw-bold fs-5" style="color: #FF6B35;">
+                                                    ₹299
+                                                </span>
+
+                                                <span class="restaurant-stock badge" style="background-color: #28A745;">
+                                                    In Stock
+                                                </span>
+                                            </div>
+                                            <p class="restaurant-rating pt-3">
+                                                <span class="rating-badge">Rating : 4.8 ⭐</span>
+                                            </p>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 2 -->
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="restaurant-card">
+                                        <img src="/images/default2.webp" class="img-fluid restaurant-img">
+                                        <div class="p-3">
+                                            <h4 class="restaurant-name">Ramesh Mithai</h4>
+                                            <div class="d-flex align-items-center mt-3">
+                                                <i class="fa-solid fa-champagne-glasses fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-category fs-5 ms-2">Sweets</p>
+                                            </div>
+
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-location-dot fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-location  fs-5 ms-2">Begampura</p>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                                <span class="restaurant-price fw-bold fs-5" style="color: #FF6B35;">
+                                                    ₹199
+                                                </span>
+
+                                                <span class="restaurant-stock badge" style="background-color: #28A745;">
+                                                    In Stock
+                                                </span>
+                                            </div>
+                                            <p class="restaurant-rating pt-3">
+                                                <span class="rating-badge">Rating : 4.4 ⭐</span>
+                                            </p>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- Card 3 -->
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="restaurant-card">
+                                        <img src="/images/default3.webp" class="img-fluid restaurant-img">
+                                        <div class="p-3">
+                                            <h4 class="restaurant-name">40 Feet Coffee</h4>
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-champagne-glasses fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-category  fs-5 ms-2"> Coffee, Pizza, Burger
+                                                </p>
+                                            </div>
+
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-location-dot fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-location  fs-5 ms-2"> Prime Shopper</p>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                                <span class="restaurant-price fw-bold fs-5" style="color: #FF6B35;">
+                                                    ₹349
+                                                </span>
+
+                                                <span class="restaurant-stock badge" style="background-color: #28A745;">
+                                                    In Stock
+                                                </span>
+                                            </div>
+                                            <p class="restaurant-rating pt-3">
+                                                <span class="rating-badge">Rating : 4.7 ⭐</span>
+                                            </p>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 4 -->
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="restaurant-card">
+                                        <img src="/images/default4.webp" class="img-fluid restaurant-img">
+                                        <div class="p-3">
+                                            <h4 class="restaurant-name">Goldminee Pizza</h4>
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-champagne-glasses fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-category  fs-5 ms-2">Pizza, Pasta</p>
+                                            </div>
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-location-dot fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-location  fs-5 ms-2">Dumas</p>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                                <span class="restaurant-price fw-bold fs-5" style="color: #FF6B35;">
+                                                    ₹449
+                                                </span>
+
+                                                <span class="restaurant-stock badge" style="background-color: #28A745;">
+                                                    In Stock
+                                                </span>
+                                            </div>
+                                            <p class="restaurant-rating pt-3">
+                                                <span class="rating-badge">Rating : 4.5 ⭐</span>
+                                            </p>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 5 -->
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="restaurant-card">
+                                        <img src="/images/default5.webp" class="img-fluid restaurant-img">
+                                        <div class="p-3">
+                                            <h4 class="restaurant-name">De Struffoli Cakes</h4>
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-champagne-glasses fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-category  fs-5 ms-2"> Cakes & Pastries</p>
+                                            </div>
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-location-dot fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-location  fs-5 ms-2"> Vesu</p>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                                <span class="restaurant-price fw-bold fs-5" style="color: #FF6B35;">
+                                                    ₹399
+                                                </span>
+
+                                                <span class="restaurant-stock badge" style="background-color: #28A745;">
+                                                    Out of Stock
+                                                </span>
+                                            </div>
+                                            <p class="restaurant-rating pt-3">
+                                                <span class="rating-badge">Rating : 4.9 ⭐</span>
+                                            </p>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 6 -->
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="restaurant-card">
+                                        <img src="/images/default6.webp" class="img-fluid restaurant-img">
+                                        <div class="p-3">
+                                            <h4 class="restaurant-name">Coffee King Vesu</h4>
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-champagne-glasses fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-category  fs-5 ms-2"> Fast Food, Wraps</p>
+                                            </div>
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-location-dot fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-location  fs-5 ms-2"> Vesu</p>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                                <span class="restaurant-price fw-bold fs-5" style="color: #FF6B35;">
+                                                    ₹249
+                                                </span>
+
+                                                <span class="restaurant-stock badge" style="background-color: #28A745;">
+                                                    In Stock
+                                                </span>
+                                            </div>
+                                            <p class="restaurant-rating pt-3">
+                                                <span class="rating-badge">Rating : 4.3 ⭐</span>
+                                            </p>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 7 -->
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="restaurant-card">
+                                        <img src="/images/default7.webp" class="img-fluid restaurant-img">
+                                        <div class="p-3">
+                                            <h4 class="restaurant-name">Coffee King Adajan</h4>
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-champagne-glasses fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-category  fs-5 ms-2"> Pizza, Fast Food</p>
+                                            </div>
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-location-dot fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-location  fs-5 ms-2"> Adajan</p>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                                <span class="restaurant-price fw-bold fs-5" style="color: #FF6B35;">
+                                                    ₹279
+                                                </span>
+
+                                                <span class="restaurant-stock badge" style="background-color: #28A745;">
+                                                    In Stock
+                                                </span>
+                                            </div>
+                                            <p class="restaurant-rating pt-3">
+                                                <span class="rating-badge">Rating : 4.6 ⭐</span>
+                                            </p>
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Card 8 -->
+                                <div class="col-lg-3 col-md-6">
+                                    <div class="restaurant-card">
+                                        <img src="/images/default8.webp" class="img-fluid restaurant-img">
+                                        <div class="p-3">
+                                            <h4 class="restaurant-name">The Bros Creamery</h4>
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-champagne-glasses fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-category  fs-5 ms-2"> Ice Cream, Coffee</p>
+                                            </div>
+                                            <div class="d-flex align-items-center mt-2">
+                                                <i class="fa-solid fa-location-dot fs-5"
+                                                    style="color: rgb(10, 168, 158);"></i>
+                                                <p class="mb-2 restaurant-location  fs-5 ms-2">
+                                                    Piplod</p>
+                                            </div>
+
+                                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                                <span class="restaurant-price fw-bold fs-5" style="color: #FF6B35;">
+                                                    ₹329
+                                                </span>
+
+                                                <span class="restaurant-stock badge" style="background-color: #28A745;">
+                                                    Out of Stock
+                                                </span>
+                                            </div>
+                                            <p class="restaurant-rating pt-3">
+                                                <span class="rating-badge">Rating : 4.2 ⭐</span>
+                                            </p>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row g-4 mt-2">
+                                <% foods.forEach(food=> { %>
+
+                                    <div class="col-lg-3 col-md-6">
+                                        <div class="restaurant-card">
+                                            <img src="/uploads/<%= food.image %>" class="img-fluid restaurant-img">
+
+                                            <div class="p-3">
+                                                <h4 class="restaurant-name">
+                                                    <%= food.resName %>
+                                                </h4>
+
+                                                <div class="d-flex align-items-center mt-2">
+                                                    <i class="fa-solid fa-champagne-glasses fs-5"
+                                                        style="color:#0AA89E;"></i>
+
+                                                    <p class="mb-2 restaurant-category fs-5 ms-2">
+                                                        <%= food.category %>
+                                                    </p>
+                                                </div>
+
+                                                <div class="d-flex align-items-center mt-2">
+                                                    <i class="fa-solid fa-location-dot fs-5" style="color:#0AA89E;"></i>
+
+                                                    <p class="mb-2 restaurant-location fs-5 ms-2">
+                                                        <%= food.location %>
+                                                    </p>
+                                                </div>
+
+                                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                                    <span class="restaurant-price fw-bold fs-5" style="color:#FF6B35;">
+                                                        ₹<%= food.price %>
+                                                    </span>
+
+                                                    <span class="restaurant-stock badge bg-success">
+                                                        In Stock
+                                                    </span>
+                                                </div>
+
+                                                <p class="restaurant-rating pt-3">
+                                                    <span class="rating-badge">Rating: <%= food.rating%>⭐</span>
+                                                </p>
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <% }) %>
+
+                            </div>
+                        </div>
+
+
+                    </section>
+
+
+
+                </main>
+
+                <%- include('footer')%>
+                    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+                    <script src="/js/script.js"></script>
+</body>
+
+</html>
